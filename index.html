@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WhatsApp-like Chat App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container" role="main" aria-label="WhatsApp chat app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Contacts and Settings">
+      <header class="sidebar-header">
+        WhatsApp
+        <button id="openSettingsBtn" aria-label="Open settings" title="Settings">&#9881;</button>
+      </header>
+      <input
+        type="text"
+        id="searchContacts"
+        placeholder="Search or start new chat"
+        aria-label="Search contacts"
+      />
+      <ul id="contactsList" tabindex="0" role="listbox" aria-label="Contacts list">
+        <!-- Contacts populated by JS -->
+      </ul>
+      <button id="addContactBtn" aria-label="Add new contact">Add Contact</button>
+    </aside>
+
+    <!-- CHAT AREA -->
+    <section class="chat-area" role="region" aria-live="polite" aria-label="Chat messages">
+      <header id="chatHeader" aria-live="off">
+        <div id="chatAvatar" aria-hidden="true">U</div>
+        <div>
+          <div id="chatName">Select a contact</div>
+          <div id="chatStatus" aria-live="polite" class="">Offline</div>
+        </div>
+      </header>
+      <div id="chatWindow" tabindex="0" aria-live="polite" aria-atomic="false">
+        <!-- Messages appended here -->
+      </div>
+      <div id="typingIndicator" aria-live="polite" aria-atomic="true"></div>
+      <form id="messageForm" aria-label="Send message">
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Type a message"
+          aria-label="Message input"
+          autocomplete="off"
+          required
+        ></textarea>
+        <button id="sendBtn" type="submit" disabled aria-disabled="true" aria-label="Send message">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- SETTINGS SIDEBAR -->
+  <div class="settings-sidebar" id="settingsSidebar" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Settings panel">
+    <header class="settings-header">
+      Settings
+      <button id="closeSettingsBtn" aria-label="Close settings">&times;</button>
+    </header>
+    <section class="settings-profile">
+      <div class="settings-avatar" aria-hidden="true">J</div>
+      <h3>John Doe</h3>
+      <p>@johndoe</p>
+    </section>
+    <nav class="settings-nav">
+      <ul>
+        <li><button class="settings-btn">Profile</button></li>
+        <li><button class="settings-btn">Privacy</button></li>
+        <li><button class="settings-btn">Theme</button></li>
+        <li><button class="settings-btn">Logout</button></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Overlay -->
+  <div class="settings-overlay" id="settingsOverlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
